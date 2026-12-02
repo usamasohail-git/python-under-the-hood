@@ -133,20 +133,20 @@ The classic use of `__prepare__` used to be returning an `OrderedDict`, so a met
 We now have every piece. Here is everything that happens, in order, when Python executes a `class` statement such as `class Child(Base, metaclass=Meta, flag=1): ...` followed by any decorators:
 
 <figure class="diagram">
-<svg viewBox="0 0 600 456" role="img" aria-label="The class creation pipeline: pick the metaclass, call __prepare__, run the body in the namespace, call the metaclass which runs __new__ (where type.__new__ calls __set_name__ and __init_subclass__) and then __init__, then apply decorators and bind the name">
+<svg viewBox="0 0 600 464" role="img" aria-label="The class creation pipeline: pick the metaclass, call __prepare__, run the body in the namespace, call the metaclass which runs __new__ (where type.__new__ calls __set_name__ and __init_subclass__) and then __init__, then apply decorators and bind the name">
 <defs><marker id="pp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
-<rect x="20" y="10" width="560" height="46" rx="8" class="d-name"/><text x="36" y="30" class="d-text">1 · pick the metaclass</text><text x="36" y="48" class="d-sub">metaclass= keyword, else the most derived metaclass of the bases (type by default)</text>
+<rect x="20" y="10" width="560" height="46" rx="8" class="d-name"/><text x="36" y="30" class="d-text">1 · pick the metaclass</text><text x="36" y="48" class="d-sub">metaclass= keyword, or the bases' most derived metaclass (default: type)</text>
 <path d="M300 56 L300 72" class="d-arrow" marker-end="url(#pp1)"/>
 <rect x="20" y="76" width="560" height="46" rx="8" class="d-name"/><text x="36" y="96" class="d-text">2 · ns = Meta.__prepare__(name, bases, **kw)</text><text x="36" y="114" class="d-sub">type's version returns an empty dict</text>
 <path d="M300 122 L300 138" class="d-arrow" marker-end="url(#pp1)"/>
 <rect x="20" y="142" width="560" height="46" rx="8" class="d-name"/><text x="36" y="162" class="d-text">3 · run the class body with ns as its local namespace</text><text x="36" y="180" class="d-sub">__module__, __qualname__ first; every def and assignment becomes a key</text>
 <path d="M300 188 L300 204" class="d-arrow" marker-end="url(#pp1)"/>
-<rect x="20" y="208" width="560" height="176" rx="8" class="d-obj-hl"/><text x="36" y="228" class="d-text">4 · cls = Meta(name, bases, ns, **kw)</text><text x="36" y="246" class="d-sub">type.__call__ runs __new__, then __init__</text>
-<rect x="44" y="258" width="512" height="74" rx="8" class="d-obj"/><text x="58" y="277" class="d-text">Meta.__new__(mcls, name, bases, ns, **kw) → type.__new__</text><text x="58" y="296" class="d-sub">builds the class object from a copy of ns</text><text x="58" y="312" class="d-sub">calls __set_name__(cls, attr_name) on every attribute that defines it</text><text x="58" y="328" class="d-sub">calls the parent's __init_subclass__(**kw)</text>
-<path d="M300 332 L300 342" class="d-arrow" marker-end="url(#pp1)"/>
-<rect x="44" y="346" width="512" height="30" rx="8" class="d-obj"/><text x="58" y="366" class="d-text">Meta.__init__(cls, name, bases, ns, **kw)</text>
-<path d="M300 384 L300 400" class="d-arrow" marker-end="url(#pp1)"/>
-<rect x="20" y="404" width="560" height="46" rx="8" class="d-name"/><text x="36" y="424" class="d-text">5 · apply class decorators (bottom-up), then bind the name</text><text x="36" y="442" class="d-sub">Child = deco(cls)</text>
+<rect x="20" y="208" width="560" height="184" rx="8" class="d-obj-hl"/><text x="36" y="228" class="d-text">4 · cls = Meta(name, bases, ns, **kw)</text><text x="36" y="246" class="d-sub">type.__call__ runs __new__, then __init__</text>
+<rect x="44" y="258" width="512" height="80" rx="8" class="d-obj"/><text x="58" y="277" class="d-text">Meta.__new__(mcls, name, bases, ns, **kw) → type.__new__</text><text x="58" y="296" class="d-sub">builds the class object from a copy of ns</text><text x="58" y="312" class="d-sub">calls __set_name__(cls, attr_name) on every attribute that defines it</text><text x="58" y="328" class="d-sub">calls the parent's __init_subclass__(**kw)</text>
+<path d="M520 338 L520 346" class="d-arrow" marker-end="url(#pp1)"/>
+<rect x="44" y="350" width="512" height="34" rx="8" class="d-obj"/><text x="58" y="372" class="d-text">Meta.__init__(cls, name, bases, ns, **kw)</text>
+<path d="M300 392 L300 408" class="d-arrow" marker-end="url(#pp1)"/>
+<rect x="20" y="412" width="560" height="46" rx="8" class="d-name"/><text x="36" y="432" class="d-text">5 · apply class decorators (bottom-up), then bind the name</text><text x="36" y="450" class="d-sub">Child = deco(cls)</text>
 </svg>
 <figcaption>Every hook in this section has a fixed place in the pipeline. Note that <code>__set_name__</code> and <code>__init_subclass__</code> run <em>inside</em> <code>type.__new__</code>, before the metaclass's <code>__init__</code> and before any decorator.</figcaption>
 </figure>

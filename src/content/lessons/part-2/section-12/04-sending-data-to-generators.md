@@ -35,7 +35,7 @@ Walk through what happened, remembering that in an assignment the right-hand sid
 3. The second `send` did the same with `'generators'`.
 
 <figure class="diagram">
-<svg viewBox="0 0 600 170" role="img" aria-label="The caller calls send with a value; the value becomes the result of the paused yield expression inside the generator, which runs until the next yield and hands back the yielded value as send's return value">
+<svg viewBox="0 0 600 180" role="img" aria-label="The caller calls send with a value; the value becomes the result of the paused yield expression inside the generator, which runs until the next yield and hands back the yielded value as send's return value">
 <defs>
 <marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head-hl"/></marker>
 <marker id="sd2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
@@ -47,7 +47,8 @@ Walk through what happened, remembering that in an assignment the right-hand sid
 <path d="M220 55 L326 55" class="d-arrow-hl" marker-end="url(#sd1)"/><text x="235" y="48" class="d-sub">value in</text>
 <path d="M326 75 L224 75" class="d-arrow" marker-end="url(#sd2)"/><text x="235" y="98" class="d-sub">next yielded value out</text>
 <text x="330" y="125" class="d-sub">1. paused yield evaluates to value</text>
-<text x="330" y="145" class="d-sub">2. body runs to the next yield, which hands out its value</text>
+<text x="330" y="145" class="d-sub">2. body runs to the next yield,</text>
+<text x="348" y="163" class="d-sub">which hands out its value</text>
 </svg>
 <figcaption><code>send()</code> resumes the generator with a value, and returns whatever the generator yields next.</figcaption>
 </figure>

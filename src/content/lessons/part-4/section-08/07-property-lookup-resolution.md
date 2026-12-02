@@ -87,30 +87,30 @@ Reading `obj.attr` is handled by `object.__getattribute__`. Ignoring the details
 If none of these applies, Python calls `__getattr__` if the class defines one, or raises `AttributeError`.
 
 <figure class="diagram">
-<svg viewBox="0 0 600 470" role="img" aria-label="Flowchart of attribute lookup: class attribute lookup through the MRO, then data descriptor, instance dict, non-data descriptor, plain class attribute, and finally __getattr__ or AttributeError">
+<svg viewBox="0 0 680 470" role="img" aria-label="Flowchart of attribute lookup: class attribute lookup through the MRO, then data descriptor, instance dict, non-data descriptor, plain class attribute, and finally __getattr__ or AttributeError">
 <defs>
 <marker id="lk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
 <marker id="lk2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head-hl"/></marker>
 </defs>
-<rect x="20" y="10" width="330" height="50" rx="8" class="d-name"/><text x="35" y="31" class="d-text">obj.attr</text><text x="35" y="50" class="d-sub">class_attr = first 'attr' in type(obj).__mro__ dicts</text>
+<rect x="20" y="10" width="380" height="50" rx="8" class="d-name"/><text x="35" y="31" class="d-text">obj.attr</text><text x="35" y="50" class="d-sub">class_attr = first 'attr' in type(obj).__mro__ dicts</text>
 <path d="M185 60 L185 78" class="d-arrow" marker-end="url(#lk1)"/>
-<rect x="20" y="82" width="330" height="54" rx="8" class="d-obj-hl"/><text x="35" y="104" class="d-text">1 · class_attr is a data descriptor?</text><text x="35" y="124" class="d-sub">type(class_attr) has __get__ and __set__/__delete__</text>
-<path d="M350 109 L396 109" class="d-arrow-hl" marker-end="url(#lk2)"/><text x="358" y="100" class="d-sub">yes</text>
-<rect x="400" y="86" width="180" height="46" rx="8" class="d-obj"/><text x="412" y="106" class="d-sub">return</text><text x="412" y="124" class="d-text">class_attr.__get__(…)</text>
+<rect x="20" y="82" width="380" height="54" rx="8" class="d-obj-hl"/><text x="35" y="104" class="d-text">1 · class_attr is a data descriptor?</text><text x="35" y="124" class="d-sub">type(class_attr) has __get__ and __set__/__delete__</text>
+<path d="M400 109 L446 109" class="d-arrow-hl" marker-end="url(#lk2)"/><text x="408" y="100" class="d-sub">yes</text>
+<rect x="450" y="86" width="210" height="46" rx="8" class="d-obj"/><text x="464" y="106" class="d-sub">return</text><text x="464" y="124" class="d-text">class_attr.__get__(…)</text>
 <path d="M185 136 L185 160" class="d-arrow" marker-end="url(#lk1)"/><text x="192" y="153" class="d-sub">no</text>
-<rect x="20" y="164" width="330" height="54" rx="8" class="d-obj"/><text x="35" y="186" class="d-text">2 · 'attr' in obj.__dict__?</text><text x="35" y="206" class="d-sub">the instance's own attributes</text>
-<path d="M350 191 L396 191" class="d-arrow-hl" marker-end="url(#lk2)"/><text x="358" y="182" class="d-sub">yes</text>
-<rect x="400" y="168" width="180" height="46" rx="8" class="d-obj"/><text x="412" y="188" class="d-sub">return</text><text x="412" y="206" class="d-text">obj.__dict__['attr']</text>
+<rect x="20" y="164" width="380" height="54" rx="8" class="d-obj"/><text x="35" y="186" class="d-text">2 · 'attr' in obj.__dict__?</text><text x="35" y="206" class="d-sub">the instance's own attributes</text>
+<path d="M400 191 L446 191" class="d-arrow-hl" marker-end="url(#lk2)"/><text x="408" y="182" class="d-sub">yes</text>
+<rect x="450" y="168" width="210" height="46" rx="8" class="d-obj"/><text x="464" y="188" class="d-sub">return</text><text x="464" y="206" class="d-text">obj.__dict__['attr']</text>
 <path d="M185 218 L185 242" class="d-arrow" marker-end="url(#lk1)"/><text x="192" y="235" class="d-sub">no</text>
-<rect x="20" y="246" width="330" height="54" rx="8" class="d-obj"/><text x="35" y="268" class="d-text">3 · class_attr is a non-data descriptor?</text><text x="35" y="288" class="d-sub">type(class_attr) has __get__ only</text>
-<path d="M350 273 L396 273" class="d-arrow-hl" marker-end="url(#lk2)"/><text x="358" y="264" class="d-sub">yes</text>
-<rect x="400" y="250" width="180" height="46" rx="8" class="d-obj"/><text x="412" y="270" class="d-sub">return</text><text x="412" y="288" class="d-text">class_attr.__get__(…)</text>
+<rect x="20" y="246" width="380" height="54" rx="8" class="d-obj"/><text x="35" y="268" class="d-text">3 · class_attr is a non-data descriptor?</text><text x="35" y="288" class="d-sub">type(class_attr) has __get__ only</text>
+<path d="M400 273 L446 273" class="d-arrow-hl" marker-end="url(#lk2)"/><text x="408" y="264" class="d-sub">yes</text>
+<rect x="450" y="250" width="210" height="46" rx="8" class="d-obj"/><text x="464" y="270" class="d-sub">return</text><text x="464" y="288" class="d-text">class_attr.__get__(…)</text>
 <path d="M185 300 L185 324" class="d-arrow" marker-end="url(#lk1)"/><text x="192" y="317" class="d-sub">no</text>
-<rect x="20" y="328" width="330" height="54" rx="8" class="d-obj"/><text x="35" y="350" class="d-text">4 · class_attr found at all?</text><text x="35" y="370" class="d-sub">a plain class attribute</text>
-<path d="M350 355 L396 355" class="d-arrow-hl" marker-end="url(#lk2)"/><text x="358" y="346" class="d-sub">yes</text>
-<rect x="400" y="332" width="180" height="46" rx="8" class="d-obj"/><text x="412" y="352" class="d-sub">return</text><text x="412" y="370" class="d-text">class_attr</text>
+<rect x="20" y="328" width="380" height="54" rx="8" class="d-obj"/><text x="35" y="350" class="d-text">4 · class_attr found at all?</text><text x="35" y="370" class="d-sub">a plain class attribute</text>
+<path d="M400 355 L446 355" class="d-arrow-hl" marker-end="url(#lk2)"/><text x="408" y="346" class="d-sub">yes</text>
+<rect x="450" y="332" width="210" height="46" rx="8" class="d-obj"/><text x="464" y="352" class="d-sub">return</text><text x="464" y="370" class="d-text">class_attr</text>
 <path d="M185 382 L185 406" class="d-arrow" marker-end="url(#lk1)"/><text x="192" y="399" class="d-sub">no</text>
-<rect x="20" y="410" width="330" height="50" rx="8" class="d-name"/><text x="35" y="431" class="d-text">__getattr__(obj, 'attr') if defined</text><text x="35" y="450" class="d-sub">otherwise raise AttributeError</text>
+<rect x="20" y="410" width="380" height="50" rx="8" class="d-name"/><text x="35" y="431" class="d-text">__getattr__(obj, 'attr') if defined</text><text x="35" y="450" class="d-sub">otherwise raise AttributeError</text>
 </svg>
 <figcaption>How <code>obj.attr</code> is resolved. The class is searched <em>first</em>, but whatever it finds is used before the instance dictionary only if it's a data descriptor.</figcaption>
 </figure>

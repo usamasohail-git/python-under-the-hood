@@ -48,7 +48,7 @@ Two things stand out. First, **every** pool has the same five pieces of informat
 <defs>
 <marker id="pd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
 </defs>
-<rect x="190" y="15" width="240" height="72" rx="8" class="d-obj-hl"/><text x="310" y="40" text-anchor="middle" class="d-text">Resource</text><text x="310" y="60" text-anchor="middle" class="d-sub">name, manufacturer, total, allocated</text><text x="310" y="77" text-anchor="middle" class="d-sub">claim · freeup · died · purchased</text>
+<rect x="150" y="15" width="320" height="72" rx="8" class="d-obj-hl"/><text x="310" y="40" text-anchor="middle" class="d-text">Resource</text><text x="310" y="60" text-anchor="middle" class="d-sub">name, manufacturer, total, allocated</text><text x="310" y="77" text-anchor="middle" class="d-sub">claim · freeup · died · purchased</text>
 <rect x="30" y="130" width="210" height="60" rx="8" class="d-obj"/><text x="135" y="155" text-anchor="middle" class="d-text">CPU</text><text x="135" y="175" text-anchor="middle" class="d-sub">cores, socket, power_watts</text>
 <rect x="380" y="130" width="210" height="60" rx="8" class="d-obj"/><text x="485" y="155" text-anchor="middle" class="d-text">Storage</text><text x="485" y="175" text-anchor="middle" class="d-sub">capacity_gb</text>
 <rect x="280" y="235" width="150" height="55" rx="8" class="d-obj"/><text x="355" y="258" text-anchor="middle" class="d-text">HDD</text><text x="355" y="277" text-anchor="middle" class="d-sub">size, rpm</text>

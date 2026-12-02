@@ -37,23 +37,23 @@ If Python can't import something that you know exists, print `sys.path` first. N
 Leaving out many details, here is what `import module1` does:
 
 <figure class="diagram">
-<svg viewBox="0 0 560 300" role="img" aria-label="Import steps: check sys.modules; if found return it; otherwise find the source, create a module object, add it to sys.modules, compile and execute the code in the module namespace, then bind the name">
+<svg viewBox="0 0 600 300" role="img" aria-label="Import steps: check sys.modules; if found return it; otherwise find the source, create a module object, add it to sys.modules, compile and execute the code in the module namespace, then bind the name">
 <defs><marker id="imp2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker><marker id="imp2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head-hl"/></marker></defs>
-<rect x="20" y="15" width="250" height="36" rx="8" class="d-obj-hl"/><text x="145" y="38" text-anchor="middle" class="d-text">1. 'module1' in sys.modules?</text>
-<rect x="330" y="15" width="210" height="36" rx="8" class="d-name"/><text x="435" y="38" text-anchor="middle" class="d-text">yes: reuse cached object</text>
-<rect x="20" y="75" width="250" height="36" rx="8" class="d-obj"/><text x="145" y="98" text-anchor="middle" class="d-text">2. find the source (sys.path)</text>
-<rect x="20" y="135" width="250" height="36" rx="8" class="d-obj"/><text x="145" y="158" text-anchor="middle" class="d-text">3. create an empty module object</text>
-<rect x="20" y="195" width="250" height="36" rx="8" class="d-obj"/><text x="145" y="218" text-anchor="middle" class="d-text">4. sys.modules['module1'] = it</text>
-<rect x="20" y="255" width="250" height="36" rx="8" class="d-obj"/><text x="145" y="278" text-anchor="middle" class="d-text">5. compile + exec in its __dict__</text>
-<rect x="330" y="255" width="210" height="36" rx="8" class="d-name"/><text x="435" y="278" text-anchor="middle" class="d-text">bind name module1</text>
-<path d="M270 33 L326 33" class="d-arrow-hl" marker-end="url(#imp2h)"/>
-<text x="285" y="66" class="d-sub">no</text>
-<path d="M145 51 L145 71" class="d-arrow" marker-end="url(#imp2)"/>
-<path d="M145 111 L145 131" class="d-arrow" marker-end="url(#imp2)"/>
-<path d="M145 171 L145 191" class="d-arrow" marker-end="url(#imp2)"/>
-<path d="M145 231 L145 251" class="d-arrow" marker-end="url(#imp2)"/>
-<path d="M270 273 L326 273" class="d-arrow" marker-end="url(#imp2)"/>
-<path d="M435 51 L435 251" class="d-arrow-hl" marker-end="url(#imp2h)"/>
+<rect x="20" y="15" width="290" height="36" rx="8" class="d-obj-hl"/><text x="165" y="38" text-anchor="middle" class="d-text">1. 'module1' in sys.modules?</text>
+<rect x="370" y="15" width="214" height="36" rx="8" class="d-name"/><text x="477" y="38" text-anchor="middle" class="d-text">reuse cached object</text>
+<rect x="20" y="75" width="290" height="36" rx="8" class="d-obj"/><text x="165" y="98" text-anchor="middle" class="d-text">2. find the source (sys.path)</text>
+<rect x="20" y="135" width="290" height="36" rx="8" class="d-obj"/><text x="165" y="158" text-anchor="middle" class="d-text">3. create an empty module object</text>
+<rect x="20" y="195" width="290" height="36" rx="8" class="d-obj"/><text x="165" y="218" text-anchor="middle" class="d-text">4. sys.modules['module1'] = it</text>
+<rect x="20" y="255" width="290" height="36" rx="8" class="d-obj"/><text x="165" y="278" text-anchor="middle" class="d-text">5. compile + exec in its __dict__</text>
+<rect x="370" y="255" width="214" height="36" rx="8" class="d-name"/><text x="477" y="278" text-anchor="middle" class="d-text">bind name module1</text>
+<path d="M310 33 L366 33" class="d-arrow-hl" marker-end="url(#imp2h)"/>
+<text x="175" y="66" class="d-sub">no</text><text x="322" y="26" class="d-sub">yes</text>
+<path d="M165 51 L165 71" class="d-arrow" marker-end="url(#imp2)"/>
+<path d="M165 111 L165 131" class="d-arrow" marker-end="url(#imp2)"/>
+<path d="M165 171 L165 191" class="d-arrow" marker-end="url(#imp2)"/>
+<path d="M165 231 L165 251" class="d-arrow" marker-end="url(#imp2)"/>
+<path d="M310 273 L366 273" class="d-arrow" marker-end="url(#imp2)"/>
+<path d="M477 51 L477 251" class="d-arrow-hl" marker-end="url(#imp2h)"/>
 </svg>
 <figcaption>The cache is checked first. Only a cache miss leads to finding, creating, caching and executing a new module.</figcaption>
 </figure>

@@ -4,45 +4,11 @@ summary: A map of the built-in types you'll meet throughout these four parts (nu
 minutes: 10
 ---
 
-## Why a map?
+## Why families?
 
 Python has many built-in types, and they aren't a flat list. They fall into families that share behavior: every *sequence* can be indexed and sliced, every *mapping* looks values up by key, every *callable* can be called with `()`. Knowing which family a type belongs to tells you most of what you can do with it.
 
-Here is the part of the hierarchy that the rest of the material explores in depth:
-
-<figure class="diagram">
-<svg viewBox="0 0 640 430" role="img" aria-label="Tree of Python built-in types: numbers, collections, callables and singletons">
-<rect x="10" y="10" width="140" height="34" rx="8" class="d-name"/><text x="80" y="32" text-anchor="middle" class="d-text">Numbers</text>
-<rect x="30" y="58" width="120" height="28" rx="6" class="d-obj"/><text x="40" y="77" class="d-sub">Integral</text>
-<text x="44" y="104" class="d-text">int, bool</text>
-<rect x="30" y="118" width="120" height="28" rx="6" class="d-obj"/><text x="40" y="137" class="d-sub">Non-integral</text>
-<text x="44" y="164" class="d-text">float, complex</text>
-<text x="44" y="184" class="d-text">Decimal, Fraction</text>
-<rect x="170" y="10" width="300" height="34" rx="8" class="d-name"/><text x="320" y="32" text-anchor="middle" class="d-text">Collections</text>
-<rect x="170" y="58" width="96" height="28" rx="6" class="d-obj"/><text x="180" y="77" class="d-sub">Sequences</text>
-<text x="176" y="104" class="d-sub">mutable</text><text x="176" y="122" class="d-text">list</text>
-<text x="176" y="144" class="d-sub">immutable</text><text x="176" y="162" class="d-text">tuple, str</text>
-<rect x="276" y="58" width="90" height="28" rx="6" class="d-obj"/><text x="286" y="77" class="d-sub">Sets</text>
-<text x="282" y="104" class="d-sub">mutable</text><text x="282" y="122" class="d-text">set</text>
-<text x="282" y="144" class="d-sub">immutable</text><text x="282" y="162" class="d-text">frozenset</text>
-<rect x="376" y="58" width="94" height="28" rx="6" class="d-obj"/><text x="386" y="77" class="d-sub">Mappings</text>
-<text x="382" y="104" class="d-text">dict</text>
-<rect x="490" y="10" width="140" height="34" rx="8" class="d-name"/><text x="560" y="32" text-anchor="middle" class="d-text">Singletons</text>
-<text x="504" y="70" class="d-text">None</text>
-<text x="504" y="90" class="d-text">NotImplemented</text>
-<text x="504" y="110" class="d-text">Ellipsis (...)</text>
-<rect x="10" y="230" width="620" height="34" rx="8" class="d-name"/><text x="320" y="252" text-anchor="middle" class="d-text">Callables</text>
-<text x="24" y="292" class="d-text">user-defined functions</text>
-<text x="24" y="314" class="d-text">generator functions</text>
-<text x="24" y="336" class="d-text">classes</text>
-<text x="250" y="292" class="d-text">instance methods</text>
-<text x="250" y="314" class="d-text">class instances with __call__</text>
-<text x="470" y="292" class="d-text">built-in functions</text>
-<text x="470" y="314" class="d-text">built-in methods</text>
-<text x="24" y="380" class="d-sub">Everything that can be called with (): it's a family defined by behavior, not by one base class.</text>
-</svg>
-<figcaption>The subset of Python's type hierarchy covered in depth across Parts 1–4.</figcaption>
-</figure>
+This lesson walks through the four families the rest of the material explores in depth: numbers, collections, callables and singletons.
 
 ## Numbers
 
@@ -163,7 +129,7 @@ Because each exists only once, you test for them with `is`: `if x is None:`.
 <div class="callout note">
 <span class="callout-title">Only a subset</span>
 
-The real hierarchy is larger: `bytes` and `bytearray`, `range`, `memoryview`, modules, code objects, and more. The diagram shows the types this material studies in depth; the others appear where they're useful.
+The real hierarchy is larger: `bytes` and `bytearray`, `range`, `memoryview`, modules, code objects, and more. This lesson covers the types studied in depth; the others appear where they're useful.
 
 </div>
 

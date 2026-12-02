@@ -37,18 +37,23 @@ outer_func()
 ```
 
 <figure class="diagram">
-<svg viewBox="0 0 560 170" role="img" aria-label="Nested scopes: built-in contains global contains outer contains inner">
-<rect x="10" y="10" width="540" height="150" rx="10" class="d-obj"/>
-<text x="25" y="30" class="d-sub">BUILT-IN</text>
-<rect x="30" y="40" width="500" height="110" rx="10" class="d-name"/>
-<text x="45" y="60" class="d-sub">GLOBAL · module</text>
-<rect x="50" y="70" width="460" height="70" rx="8" class="d-obj"/>
-<text x="65" y="90" class="d-sub">ENCLOSING · outer() · x = 'hello'</text>
-<rect x="270" y="80" width="225" height="50" rx="8" class="d-obj-hl"/>
-<text x="285" y="100" class="d-sub">LOCAL · inner()</text>
-<text x="285" y="120" class="d-text">print(x) → looks outward</text>
+<svg viewBox="0 0 480 370" role="img" aria-label="Four nested scopes: the built-in scope contains the global scope, which contains the enclosing scope of outer_func, which contains the local scope of inner_func. Looking up a name in inner_func checks 1 its local scope, 2 the enclosing scope, 3 the global scope, 4 the built-in scope, then raises NameError.">
+<rect x="4" y="4" width="472" height="318" rx="12" class="d-obj"/>
+<circle cx="26" cy="28" r="11" class="d-step"/><text x="26" y="33" text-anchor="middle" class="d-step-num">4</text><text x="44" y="33" class="d-text" style="font-size:15px">Built-in scope</text>
+<text x="44" y="53" class="d-sub" style="font-size:13px">print, len, range …</text>
+<rect x="20" y="68" width="440" height="238" rx="10" class="d-name"/>
+<circle cx="42" cy="92" r="11" class="d-step"/><text x="42" y="97" text-anchor="middle" class="d-step-num">3</text><text x="60" y="97" class="d-text" style="font-size:15px">Global (module) scope</text>
+<text x="60" y="117" class="d-sub" style="font-size:13px">outer_func</text>
+<rect x="36" y="132" width="408" height="158" rx="9" class="d-obj"/>
+<circle cx="58" cy="156" r="11" class="d-step"/><text x="58" y="161" text-anchor="middle" class="d-step-num">2</text><text x="76" y="161" class="d-text" style="font-size:15px">Enclosing: outer_func</text>
+<text x="76" y="181" class="d-sub" style="font-size:13px">x = 'hello', inner_func</text>
+<rect x="52" y="196" width="376" height="78" rx="8" class="d-obj-hl"/>
+<circle cx="74" cy="220" r="11" class="d-step"/><text x="74" y="225" text-anchor="middle" class="d-step-num">1</text><text x="92" y="225" class="d-text" style="font-size:15px">Local: inner_func</text>
+<text x="92" y="252" class="d-sub" style="font-size:13px">print(x): x found in 2, print in 4</text>
+<text x="4" y="357" class="d-text" style="font-size:15px">From inner_func:</text>
+<circle cx="172" cy="352" r="11" class="d-step"/><text x="172" y="357" text-anchor="middle" class="d-step-num">1</text><text x="188" y="357" class="d-text" style="font-size:15px">→</text><circle cx="214" cy="352" r="11" class="d-step"/><text x="214" y="357" text-anchor="middle" class="d-step-num">2</text><text x="230" y="357" class="d-text" style="font-size:15px">→</text><circle cx="256" cy="352" r="11" class="d-step"/><text x="256" y="357" text-anchor="middle" class="d-step-num">3</text><text x="272" y="357" class="d-text" style="font-size:15px">→</text><circle cx="298" cy="352" r="11" class="d-step"/><text x="298" y="357" text-anchor="middle" class="d-step-num">4</text><text x="314" y="357" class="d-text" style="font-size:15px">→ NameError</text>
 </svg>
-<figcaption>Each function call creates a local scope. An inner function's scope is nested inside the scope of the call that created it.</figcaption>
+<figcaption>Every call to outer_func creates a new enclosing scope, and the inner function's local scope sits inside it. The lookup goes outward one level at a time.</figcaption>
 </figure>
 
 ## Assigning masks, just like with globals
