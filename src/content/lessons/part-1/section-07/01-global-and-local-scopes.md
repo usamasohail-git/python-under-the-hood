@@ -17,23 +17,27 @@ Every scope has its own namespace. The three you meet first are:
 - **Local scope**: created each time a function is **called**. Parameters and any names assigned inside the function body live here, and the namespace disappears when the call ends.
 
 <figure class="diagram">
-<svg viewBox="0 0 560 200" role="img" aria-label="Nested scopes: local scopes inside the module scope, which is inside the built-in scope. Lookup goes outward.">
-<defs><marker id="sc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head-hl"/></marker></defs>
-<rect x="10" y="10" width="540" height="180" rx="10" class="d-obj"/>
-<text x="25" y="32" class="d-sub">BUILT-IN SCOPE · print, len, True, None, dict …</text>
-<rect x="30" y="45" width="370" height="130" rx="10" class="d-name"/>
-<text x="45" y="66" class="d-sub">GLOBAL (module) SCOPE · a = 10</text>
-<rect x="50" y="80" width="150" height="80" rx="8" class="d-obj-hl"/>
-<text x="62" y="102" class="d-sub">LOCAL · my_func()</text>
-<text x="62" y="126" class="d-text">n, c</text>
-<rect x="225" y="80" width="155" height="80" rx="8" class="d-obj-hl"/>
-<text x="237" y="102" class="d-sub">LOCAL · other_func()</text>
-<text x="237" y="126" class="d-text">x</text>
-<path d="M125 160 C125 185, 430 185, 470 60" class="d-arrow-hl" marker-end="url(#sc1)"/>
-<text x="420" y="110" class="d-sub">lookup goes</text>
-<text x="420" y="126" class="d-sub">outward only</text>
+<svg viewBox="0 0 480 340" role="img" aria-label="Nested scopes. The built-in scope contains the global (module) scope, which contains two separate local scopes, one for my_func and one for other_func. Looking up a name inside my_func checks 1 the local scope, then 2 the global scope, then 3 the built-in scope, and raises NameError if it is still not found.">
+<rect x="4" y="4" width="472" height="290" rx="12" class="d-obj"/>
+<circle cx="26" cy="28" r="11" class="d-step"/><text x="26" y="33" text-anchor="middle" class="d-step-num">3</text><text x="44" y="33" class="d-text" style="font-size:15px">Built-in scope</text>
+<text x="44" y="53" class="d-sub" style="font-size:13px">print, len, range, True, None …</text>
+<rect x="20" y="68" width="440" height="212" rx="10" class="d-name"/>
+<circle cx="42" cy="92" r="11" class="d-step"/><text x="42" y="97" text-anchor="middle" class="d-step-num">2</text><text x="60" y="97" class="d-text" style="font-size:15px">Global (module) scope</text>
+<text x="60" y="117" class="d-sub" style="font-size:13px">a = 10, my_func, other_func</text>
+<rect x="36" y="134" width="196" height="132" rx="8" class="d-obj-hl"/>
+<circle cx="58" cy="158" r="11" class="d-step"/><text x="58" y="163" text-anchor="middle" class="d-step-num">1</text><text x="76" y="163" class="d-text" style="font-size:15px">Local: my_func</text>
+<text x="52" y="194" class="d-text" style="font-size:15px">n, c</text>
+<text x="52" y="222" class="d-sub" style="font-size:13px">a: found in 2</text>
+<text x="52" y="242" class="d-sub" style="font-size:13px">print: found in 3</text>
+<rect x="248" y="134" width="196" height="132" rx="8" class="d-obj-hl"/>
+<text x="264" y="163" class="d-text" style="font-size:15px">Local: other_func</text>
+<text x="264" y="194" class="d-text" style="font-size:15px">x</text>
+<text x="264" y="222" class="d-sub" style="font-size:13px">can't see n or c:</text>
+<text x="264" y="242" class="d-sub" style="font-size:13px">siblings are separate</text>
+<text x="4" y="324" class="d-text" style="font-size:15px">Lookup from my_func:</text>
+<circle cx="208" cy="319" r="11" class="d-step"/><text x="208" y="324" text-anchor="middle" class="d-step-num">1</text><text x="226" y="324" class="d-text" style="font-size:15px">→</text><circle cx="256" cy="319" r="11" class="d-step"/><text x="256" y="324" text-anchor="middle" class="d-step-num">2</text><text x="274" y="324" class="d-text" style="font-size:15px">→</text><circle cx="304" cy="319" r="11" class="d-step"/><text x="304" y="324" text-anchor="middle" class="d-step-num">3</text><text x="322" y="324" class="d-text" style="font-size:15px">→ NameError</text>
 </svg>
-<figcaption>Scopes nest. When a name isn't found in the current namespace, Python checks the enclosing one, and so on out to the built-ins.</figcaption>
+<figcaption>Scopes nest. A name is looked up in the current scope first, then each enclosing scope outward to the built-ins. Lookup never goes inward or sideways.</figcaption>
 </figure>
 
 ## Looking a name up

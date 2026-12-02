@@ -262,3 +262,5 @@ py-cell .py-src { margin: 0; padding: 0.9rem 1rem; font: 0.92rem/1.55 var(--font
 .test-pass { color: var(--good); }
 .test-fail { color: var(--bad); }
 .results { margin-top: 0.75rem; }
+.d-step { fill: var(--accent); }
+.d-step-num { fill: var(--accent-fg); font-size: 13px; font-weight: 700; }
